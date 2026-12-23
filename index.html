@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نموذج تقييم مديرات مدارس العنقود – النطاق السابع</title>
+  <!-- خط Inter / Cairo لوضوح الخط العربي -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --navy: #1B365D;
+      --teal: #2B5B6C;
+      --teal-light: #E6F0F3;
+      --red-bg: #FADBD8;
+      --red-text: #922B21;
+      --amber-bg: #FCF3CF;
+      --amber-text: #9A7D0A;
+      --green-bg: #D4EFDF;
+      --green-text: #1E8449;
+    }
+
+    * {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #F4F7F9;
+      color: #1E293B;
+    }
+
+    .bg-navy { background-color: var(--navy); }
+    .text-navy { color: var(--navy); }
+    .bg-teal { background-color: var(--teal); }
+    .text-teal { color: var(--teal); }
+    .border-teal { border-color: var(--teal); }
+
+    /* تنسيق القوائم المنسدلة للدرجات */
+    .score-select {
+      width: 64px;
+      padding: 6px 4px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.9rem;
+      background-color: #fff;
+      cursor: pointer;
+    }
+    .s-low { background-color: var(--red-bg) !important; color: var(--red-text) !important; border-color: #E6B0AA !important; }
+    .s-mid { background-color: var(--amber-bg) !important; color: var(--amber-text) !important; border-color: #F7DC6F !important; }
+    .s-high { background-color: var(--green-bg) !important; color: var(--green-text) !important; border-color: #A9DFBF !important; }
+
+    /* شارات الحالة */
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .p-gap { background-color: var(--red-bg); color: var(--red-text); }
+    .p-opp { background-color: var(--amber-bg); color: var(--amber-text); }
+    .p-mas { background-color: var(--green-bg); color: var(--green-text); }
+    .p-none { background-color: #E2E8F0; color: #475569; }
+
+    /* التبويبات */
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background-color: #FFFFFF;
+      color: var(--navy);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* التمرير الأفقي السلس للجداول على الجوال */
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="pb-12">
+
+  <!-- الشريط العلوي -->
+  <header class="bg-navy text-white sticky top-0 z-50 shadow-md no-print">
+    <div class="max-w-[1440px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-base sm:text-lg font-extrabold leading-tight">نموذج تقييم مديرات مدارس العنقود – النطاق السابع</h1>
+        <p class="text-xs text-slate-200">الإدارة العامة للتعليم بمنطقة الرياض | إدارة الإدارة المدرسية</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="exportCSV()" class="bg-white text-navy hover:bg-slate-100 px-3 py-2 rounded-lg text-xs font-bold shadow-sm transition cursor-pointer">
+          تصدير CSV
+        </button>
+        <button onclick="window.print()" class="bg-teal text-white border border-white/30 hover:opacity-90 px-3 py-2 rounded-lg text-xs font-bold shadow-sm transition cursor-pointer">
+          طباعة / PDF
+        </button>
+        <button onclick="openResetModal()" class="bg-[#922B21] text-white hover:opacity-90 px-3 py-2 rounded-lg text-xs font-bold shadow-sm transition cursor-pointer">
+          مسح الكل
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-4 mt-4 space-y-5">
+
+    <!-- 1. بيانات العنقود الأساسية -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-card">
+      <div class="bg-teal text-white px-4 py-2.5 flex items-center justify-between">
+        <h2 class="text-sm sm:text-base font-bold">بيانات العنقود الأساسية</h2>
+        <span class="text-xs bg-white/15 px-2.5 py-0.5 rounded-full">حفظ تلقائي</span>
+      </div>
+      <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label for="execName" class="block text-xs font-bold text-navy mb-1">اسم عضو الفريق التنفيذي</label>
+          <input type="text" id="execName" oninput="saveMeta()" placeholder="أدخل الاسم..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#2B5B6C]" />
+        </div>
+        <div>
+          <label for="clusterName" class="block text-xs font-bold text-navy mb-1">العنقود / النطاق</label>
+          <input type="text" id="clusterName" value="النطاق السابع" oninput="saveMeta()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#2B5B6C]" />
+        </div>
+        <div>
+          <label for="academicYear" class="block text-xs font-bold text-navy mb-1">العام الدراسي</label>
+          <input type="text" id="academicYear" oninput="saveMeta()" placeholder="1448هـ" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#2B5B6C]" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. بطاقة القياس والتقييم للمديرات (1 إلى 9) -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-card">
+      <div class="bg-navy text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-bold">بطاقة القياس الدوري والخطة التطويرية (مديرة 1 إلى مديرة 9)</h2>
+        <span id="hdrBadge" class="pill p-none">لم تُقيّم</span>
+      </div>
+      <div class="p-4 space-y-4">
+        <!-- تبويبات المديرات -->
+        <div class="flex gap-2 overflow-x-auto pb-2 no-print" id="tabsBar">
+          <button type="button" class="tab-btn active" onclick="pickPrincipal(0)">مديرة 1</button>
+          <button type="button" class="tab-btn" onclick="pickPrincipal(1)">مديرة 2</button>
+          <button type="button" class="tab-btn" onclick="pickPrincipal(2)">مديرة 3</button>
+          <button type="button" class="tab-btn" onclick="pickPrincipal(3)">مديرة 4</button>
+          <button type="button" class="tab-btn" onclick="pickPrincipal(4)">مديرة 5</button>
+          <button type="button" class="tab-btn" onclick="pickPrincipal(5)">مديرة 6</button>
+          <button type="button" class="tab-btn" onclick="pickPrincipal(6)">مديرة 7</button>
+          <button type="button" class="tab-btn" onclick="pickPrincipal(7)">مديرة 8</button>
+          <button type="button" class="tab-btn" onclick="pickPrincipal(8)">مديرة 9</button>
+        </div>
+
+        <!-- بيانات المديرة الحالية -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <div>
+            <label for="pName" class="block text-xs font-bold text-navy mb-1">اسم مديرة المدرسة</label>
+            <input type="text" id="pName" oninput="savePrincipalMeta()" placeholder="أدخل اسم مديرة المدرسة..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:border-[#2B5B6C]" />
+          </div>
+          <div>
+            <label for="pSchool" class="block text-xs font-bold text-navy mb-1">اسم المدرسة</label>
+            <input type="text" id="pSchool" oninput="savePrincipalMeta()" placeholder="أدخل اسم المدرسة..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:border-[#2B5B6C]" />
+          </div>
+        </div>
+
+        <!-- بطاقات المؤشرات الفورية للمديرة -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+            <div class="text-xs text-slate-500 font-semibold">المتوسط العام</div>
+            <div class="text-xl font-extrabold text-navy mt-1" id="kAvg">0.00</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+            <div class="text-xs text-slate-500 font-semibold">عدد الفجوات (1-2)</div>
+            <div class="text-xl font-extrabold text-[#922B21] mt-1" id="kGap">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+            <div class="text-xs text-slate-500 font-semibold">فرص التحسين (3-4)</div>
+            <div class="text-xl font-extrabold text-[#9A7D0A] mt-1" id="kOpp">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+            <div class="text-xs text-slate-500 font-semibold">التمكن (5)</div>
+            <div class="text-xl font-extrabold text-[#1E8449] mt-1" id="kMas">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center col-span-2 sm:col-span-1">
+            <div class="text-xs text-slate-500 font-semibold">التصنيف</div>
+            <div class="text-sm font-extrabold text-navy mt-2" id="kCls">لم يُقيّم</div>
+          </div>
+        </div>
+
+        <!-- الجدول الأول: بطاقة القياس الدوري للمعايير الـ 19 (المدة: شهر) - مكتوب مباشرة في HTML -->
+        <div>
+          <h3 class="text-sm font-extrabold text-navy mb-2">أولاً: بطاقة القياس الدوري للمعايير الـ 19 (المدة: شهر)</h3>
+          <div class="table-scroll border border-slate-300 rounded-lg">
+            <table class="w-full border-collapse text-xs min-w-[1250px]">
+              <thead class="bg-navy text-white">
+                <tr>
+                  <th class="p-2 border border-slate-600 text-center w-10">م</th>
+                  <th class="p-2 border border-slate-600 text-right w-48">المعيار المستهدف قياسه</th>
+                  <th class="p-2 border border-slate-600 text-right w-56">سلم التقدير - المستوى 3</th>
+                  <th class="p-2 border border-slate-600 text-right w-56">سلم التقدير - المستوى 4</th>
+                  <th class="p-2 border border-slate-600 text-right w-56">سلم التقدير - المستوى 5</th>
+                  <th class="p-2 border border-slate-600 text-center">الفترة 1</th>
+                  <th class="p-2 border border-slate-600 text-center">الفترة 2</th>
+                  <th class="p-2 border border-slate-600 text-center">الختامي</th>
+                  <th class="p-2 border border-slate-600 text-center">آخر تقييم</th>
+                  <th class="p-2 border border-slate-600 text-center">مقدار التحسن</th>
+                  <th class="p-2 border border-slate-600 text-center">الحالة</th>
+                  <th class="p-2 border border-slate-600 text-center">المدة</th>
+                </tr>
+              </thead>
+              <tbody id="criteriaBody" class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2 border border-slate-200 text-center font-bold">1</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">أداء الواجبات الوظيفية</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يلتزم بمتطلبات الواجبات الوظيفية الأساسية ويحافظ على المواعيد ويؤدي المهام وفق ما هو متوقع.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يلتزم التزاماً كاملاً بالأنظمة واللوائح، ويبادر بتحمل المسؤوليات ويعالج التحديات بشكل استباقي.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">قدوة في الالتزام والانضباط، ويبتكر ممارسات أو آليات عمل جديدة للولاء والانتماء وتُعتمد نموذجاً.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-0-p1" class="score-select" onchange="setScore(0,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-0-p2" class="score-select" onchange="setScore(0,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-0-f" class="score-select" onchange="setScore(0,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-0">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-0">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-0"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="bg-slate-50/60 hover:bg-slate-100/60">
+                  <td class="p-2 border border-slate-200 text-center font-bold">2</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">التفاعل مع المجتمع المهني</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يشارك بانتظام ويتعاون مع الزملاء عند الحاجة ويُظهر مهارات مقبولة في تبادل المعرفة.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يشارك بفاعلية في مجتمعات التعلم المهنية، وينقل خبراته ويبادر بتنظيم أنشطة وورش مهنية.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يقود مبادرات أو شبكات تعلم تُتبنى على نطاق أوسع، ويبتكر آليات لتبادل الخبرات ويمثل الإدارة بأثر.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-1-p1" class="score-select" onchange="setScore(1,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-1-p2" class="score-select" onchange="setScore(1,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-1-f" class="score-select" onchange="setScore(1,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-1">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-1">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-1"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2 border border-slate-200 text-center font-bold">3</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">التفاعل مع أولياء الأمور</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يحافظ على تواصل بانتظام مقبول ويقدم معلومات واضحة عن أداء المتعلمين عند الحاجة.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يحافظ على تواصل مستمر ودوري، ويشرك أولياء الأمور بتحليلات وتوصيات عملية ومبادرات جماعية.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يقود مبادرات ابتكارية للتواصل والشراكة المجتمعية تُعتمد نموذجاً، ويبتكر أدوات لرفع وعي الأسرة بأثر.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-2-p1" class="score-select" onchange="setScore(2,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-2-p2" class="score-select" onchange="setScore(2,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-2-f" class="score-select" onchange="setScore(2,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-2">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-2">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-2"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="bg-slate-50/60 hover:bg-slate-100/60">
+                  <td class="p-2 border border-slate-200 text-center font-bold">4</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">مرن وقادر على تنفيذ أعماله في ظل ظروف العمل المختلفة</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">مرن وقادر على تنفيذ أعماله في ظل ظروف العمل المختلفة ويحافظ على انسيابية العمل اليومي.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يعيد تنظيم الأعمال بسرعة عند الطوارئ، ويضع بدائل مبكرة، ويقود الفريق في المواقف المعقدة.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر آليات أو بروتوكولات لإدارة الأزمات تُعتمد نموذجاً، ويحقق أثراً مستداماً واستقراراً رغم التحديات.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-3-p1" class="score-select" onchange="setScore(3,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-3-p2" class="score-select" onchange="setScore(3,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-3-f" class="score-select" onchange="setScore(3,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-3">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-3">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-3"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2 border border-slate-200 text-center font-bold">5</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يدعم ويشارك في المبادرات النوعية</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يدعم ويشارك في تنفيذ المبادرات النوعية التي تسهم في تحسين التعلم والانضباط داخل المدرسة.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يقوّم المبادرات ويقترح تحسينات عملية، ويوظف التقنية في متابعتها ونشرها وتبادل الممارسات.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر مبادرات نوعية بمنهجية علمية تُعتمد نموذجاً على مستوى الإدارة، ويسهم في نشر التجارب بأثر.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-4-p1" class="score-select" onchange="setScore(4,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-4-p2" class="score-select" onchange="setScore(4,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-4-f" class="score-select" onchange="setScore(4,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-4">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-4">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-4"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="bg-slate-50/60 hover:bg-slate-100/60">
+                  <td class="p-2 border border-slate-200 text-center font-bold">6</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يتخذ إجراءات تربوية تحقق الانضباط المدرسي</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يشارك في تطبيق قواعد السلوك والمواظبة ويتخذ الإجراءات التربوية اللازمة لتحقيق الانضباط.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يوظف أساليب وقائية ويعالج المشكلات السلوكية بخطط بمشاركة الأسرة، ويستخدم بيانات الانضباط للمتابعة.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر برامج سلوكية متكاملة تربط الانضباط بالتحصيل وتُعتمد كأفضل ممارسة، مع أثر مستدام في خفض المخالفات.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-5-p1" class="score-select" onchange="setScore(5,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-5-p2" class="score-select" onchange="setScore(5,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-5-f" class="score-select" onchange="setScore(5,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-5">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-5">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-5"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2 border border-slate-200 text-center font-bold">7</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يدير الموارد في المدرسة بكفاءة</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يوزع المهام وفق خطة مسبقة ويستثمر الموارد البشرية والمادية داخل المدرسة بكفاءة.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يطور آليات لترشيد استخدام الموارد، ويعالج الهدر فوراً، ويرفع كفاءة الاستفادة لتحسين بيئة التعلم.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر آليات أو أدوات لرفع كفاءة إدارة الموارد تُعتمد نموذجاً، ويقود مبادرات مستدامة بأثر في خفض التكاليف.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-6-p1" class="score-select" onchange="setScore(6,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-6-p2" class="score-select" onchange="setScore(6,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-6-f" class="score-select" onchange="setScore(6,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-6">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-6">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-6"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="bg-slate-50/60 hover:bg-slate-100/60">
+                  <td class="p-2 border border-slate-200 text-center font-bold">8</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يعد خطة التطوير المهني</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يساهم بفعالية في تحديد مجالات التطوير المهني المناسبة لاحتياجات منسوبي المدرسة.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يجمع بيانات دقيقة للاحتياجات، ويترجمها لأهداف قابلة للقياس، ويضمن مواءمتها مع نواتج التعلم والانضباط.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر أدوات أو آليات جديدة لمتابعة التطوير المهني وإطاراً متكاملاً يُعتمد نموذجاً، بأثر مستدام في الأداء.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-7-p1" class="score-select" onchange="setScore(7,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-7-p2" class="score-select" onchange="setScore(7,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-7-f" class="score-select" onchange="setScore(7,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-7">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-7">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-7"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2 border border-slate-200 text-center font-bold">9</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يقدم التغذية الراجعة ويتابع تحقق مؤشرات الأداء الوظيفي</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يتابع تقدم الأداء مع استخدام أدوات المتابعة بشكل منتظم.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يحول جلسات التغذية الراجعة إلى خطط تطوير فردية وجماعية، ويتابع أثرها ويربطها بالتحفيز والتقدير.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر آليات أو أدوات لإدارة التغذية الراجعة تُعتمد نموذجاً، ويقود مبادرات لثقافة تشاركية بأثر مستدام.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-8-p1" class="score-select" onchange="setScore(8,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-8-p2" class="score-select" onchange="setScore(8,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-8-f" class="score-select" onchange="setScore(8,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-8">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-8">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-8"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="bg-slate-50/60 hover:bg-slate-100/60">
+                  <td class="p-2 border border-slate-200 text-center font-bold">10</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يدعم تنفيذ برامج التطوير المهني</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يدعم تنفيذ برامج التطوير المهني لمنسوبي المدرسة ويقيمها.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يحول نتائج التدريب إلى خطط تطوير فردية، وينظم جلسات تبادل خبرات وربط بالاحتياج الاستراتيجي.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر آليات أو نماذج لتتبع أثر التدريب، ويقود مبادرات مجتمع تعلم تطبيقي مستمر بأثر في الاعتماد.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-9-p1" class="score-select" onchange="setScore(9,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-9-p2" class="score-select" onchange="setScore(9,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-9-f" class="score-select" onchange="setScore(9,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-9">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-9">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-9"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2 border border-slate-200 text-center font-bold">11</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يقيم أداء منسوبي المدرسة</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يقيم الأداء الوظيفي لمنسوبي المدرسة مستنداً على مصادر التقويم والشواهد وجلسات النقاش.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يوظف أدوات متنوعة لتقويم الأداء، ويشجع التقويم الذاتي، ويترجم النتائج لخطط تطوير عملية.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يطور أو يبتكر آليات لاستثمار الأنظمة الرقمية في التقويم، ويقود مبادرات للتطوير المستمر بأثر شامل.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-10-p1" class="score-select" onchange="setScore(10,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-10-p2" class="score-select" onchange="setScore(10,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-10-f" class="score-select" onchange="setScore(10,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-10">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-10">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-10"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="bg-slate-50/60 hover:bg-slate-100/60">
+                  <td class="p-2 border border-slate-200 text-center font-bold">12</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">ينفذ إجراءات علمية لتحسين نتائج التعلم</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يشرف دائماً على تشخيص مستويات الطلاب بأساليب متنوعة.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يستخدم أدوات متعددة للتشخيص، ويتدخل استباقياً ببرامج دعم للفئات المتأخرة أو المتفوقة ويتابع الأثر.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر أدوات أو نماذج لتحليل وتتبع أداء الطلاب، ويقود مبادرات لتحويل نتائج الاختبارات لخطط طويلة المدى.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-11-p1" class="score-select" onchange="setScore(11,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-11-p2" class="score-select" onchange="setScore(11,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-11-f" class="score-select" onchange="setScore(11,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-11">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-11">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-11"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2 border border-slate-200 text-center font-bold">13</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يسهم في تحسين مستوى أداء المدرسة</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يشارك في إعداد خطط مدرسية مكتملة وشاملة وفق منهجية علمية.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يترجم تقارير التقويم والاختبارات الوطنية لخطط تطوير، ويعزز الانضباط، ويتابع الأثر دورياً على المؤشرات.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر آليات داخلية لمتابعة تحسين الأداء، ويقود مبادرات نوعية تجعل المدرسة مثالاً بأثر في التقويم.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-12-p1" class="score-select" onchange="setScore(12,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-12-p2" class="score-select" onchange="setScore(12,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-12-f" class="score-select" onchange="setScore(12,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-12">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-12">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-12"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="bg-slate-50/60 hover:bg-slate-100/60">
+                  <td class="p-2 border border-slate-200 text-center font-bold">14</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يعد الخطط المدرسية اللازمة</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يضع خططاً مدرسية مكتملة وشاملة وفق منهجية علمية.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يضع خططاً متكاملة بأولويات قابلة للقياس وترابط تعليمي وسلوكي، وتكون قابلة للتنفيذ دون تعديلات جوهرية.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر نماذج تخطيط جديدة، ويوائم الخطة مع أولويات الوزارة والاختبارات الوطنية، ويقود إعداد خطط مرجعية.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-13-p1" class="score-select" onchange="setScore(13,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-13-p2" class="score-select" onchange="setScore(13,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-13-f" class="score-select" onchange="setScore(13,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-13">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-13">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-13"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2 border border-slate-200 text-center font-bold">15</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يتابع تنفيذ الخطط المدرسية بمختلف أنواعها</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يتابع تنفيذ برامج ومشاريع الخطط المدرسية كاملة ويقيمها.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يضمن متابعة دقيقة ومنهجية لجميع المجالات، ويعالج التعثرات بخطط تصحيحية، ويتابع الأثر المباشر.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر أو يستثمر أنظمة متابعة معتمدة، ويقود مبادرات تجعل المتابعة ممارسة تشاركية بأثر مستدام.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-14-p1" class="score-select" onchange="setScore(14,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-14-p2" class="score-select" onchange="setScore(14,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-14-f" class="score-select" onchange="setScore(14,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-14">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-14">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-14"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="bg-slate-50/60 hover:bg-slate-100/60">
+                  <td class="p-2 border border-slate-200 text-center font-bold">16</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يهيئ الفرص والإمكانات الداعمة لمشاركة الطلاب في الأنشطة الصفية وغير الصفية</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يهيئ الفرص والإمكانات الداعمة لمشاركة الطلاب في الأنشطة الصفية وغير الصفية بانتظام.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يضمن مشاركة جميع الطلاب، ويربط الأنشطة بمستهدفات سلوكية، ويعالج معوقات المشاركة.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر آليات أو برامج نوعية تجعل المشاركة وسيلة لترسيخ القيم، ويوظف المنصات لتتبع الأثر بأثر مستدام.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-15-p1" class="score-select" onchange="setScore(15,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-15-p2" class="score-select" onchange="setScore(15,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-15-f" class="score-select" onchange="setScore(15,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-15">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-15">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-15"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2 border border-slate-200 text-center font-bold">17</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يوظف المنصات الرقمية وتطبيقاتها المعتمدة في دعم عمليات التعليم والتعلم</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يستخدم المنصات الرقمية وتطبيقاتها المعتمدة في دعم عمليات التعليم والتعلم.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يوظف تقارير المنصات في تحليل الفجوات الأكاديمية والسلوكية، ويربطها بخطط التحسين ويتابع جودة التفعيل.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر آليات أو أدوات لمتابعة أثر المنصات، ويقود مبادرات نوعية في الاستخدام الفاعل بأثر مستدام.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-16-p1" class="score-select" onchange="setScore(16,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-16-p2" class="score-select" onchange="setScore(16,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-16-f" class="score-select" onchange="setScore(16,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-16">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-16">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-16"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="bg-slate-50/60 hover:bg-slate-100/60">
+                  <td class="p-2 border border-slate-200 text-center font-bold">18</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يتابع تعزيز السلوك الإيجابي للطلاب</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يشارك في الإشراف على تنفيذ البرامج والأنشطة التي تعزز السلوك الإيجابي للطلاب.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يتابع أثر برامج السلوك الإيجابي ويربطها بخطط تحسين التعلم، ويوظف أساليب وقائية تضمن شمولية البرامج.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر آليات أو برامج نوعية تجعل السلوك الإيجابي ثقافة، ويقود مبادرات ربطه بالتعلم بأثر مؤسسي مستدام.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-17-p1" class="score-select" onchange="setScore(17,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-17-p2" class="score-select" onchange="setScore(17,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-17-f" class="score-select" onchange="setScore(17,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-17">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-17">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-17"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2 border border-slate-200 text-center font-bold">19</td>
+                  <td class="p-2 border border-slate-200 font-bold text-navy">يهيئ بيئة مدرسية آمنة ومحفزة على التعلم</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يهيئ ويشارك في توفير بيئة مدرسية آمنة وجاذبة.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يوظف استراتيجيات إدارية وتربوية لجعل البيئة محفزة، ويربطها بالتحصيل، ويتابع أثرها ويعالج المعوقات استباقياً.</td>
+                  <td class="p-2 border border-slate-200 leading-relaxed">يبتكر برامج تربوية أو تنظيمية تجعل البيئة نموذجاً محفزاً، ويقود مبادرات لتعزيز الثقافة بأثر مؤسسي.</td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-18-p1" class="score-select" onchange="setScore(18,'p1',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-18-p2" class="score-select" onchange="setScore(18,'p2',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center"><select id="s-18-f" class="score-select" onchange="setScore(18,'f',this.value)"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="l-18">—</td>
+                  <td class="p-2 border border-slate-200 text-center font-bold" id="d-18">—</td>
+                  <td class="p-2 border border-slate-200 text-center" id="st-18"><span class="pill p-none">لم يُقيّم</span></td>
+                  <td class="p-2 border border-slate-200 text-center font-bold">شهر</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- الجدول الثاني: الخطة التطويرية التدريجية التلقائية (المدة: أسبوعان) -->
+        <div>
+          <h3 class="text-sm font-extrabold text-teal mb-2">ثانياً: الخطة التطويرية التدريجية التلقائية (المدة: أسبوعان)</h3>
+          <div class="table-scroll border border-slate-300 rounded-lg">
+            <table class="w-full border-collapse text-xs min-w-[1250px]">
+              <thead class="bg-teal text-white">
+                <tr>
+                  <th class="p-2 border border-white/20 text-center w-10">م</th>
+                  <th class="p-2 border border-white/20 text-right w-44">المعيار المستهدف</th>
+                  <th class="p-2 border border-white/20 text-center">الدرجة</th>
+                  <th class="p-2 border border-white/20 text-center">التصنيف</th>
+                  <th class="p-2 border border-white/20 text-right w-52">المستوى 3</th>
+                  <th class="p-2 border border-white/20 text-right w-52">المستوى 4</th>
+                  <th class="p-2 border border-white/20 text-right w-52">المستوى 5</th>
+                  <th class="p-2 border border-white/20 text-center">المدة</th>
+                  <th class="p-2 border border-white/20 text-center">تاريخ المراجعة</th>
+                  <th class="p-2 border border-white/20 text-center">الاحتياجات</th>
+                  <th class="p-2 border border-white/20 text-center">شواهد الإنجاز</th>
+                  <th class="p-2 border border-white/20 text-center">حالة الإغلاق</th>
+                </tr>
+              </thead>
+              <tbody id="planBody" class="divide-y divide-slate-200">
+                <tr>
+                  <td colspan="12" class="p-4 text-center text-slate-500">تظهر المعايير الحاصلة على درجة (1 إلى 4) تلقائياً فور رصد التقييمات في الجدول الأول.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ملخص العنقود التلقائي -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-card">
+      <div class="bg-navy text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-bold">ملخص العنقود التلقائي ومقارنة أداء المديرات</h2>
+        <span id="sumMeta" class="text-xs text-slate-200">النطاق السابع</span>
+      </div>
+      <div class="p-4 space-y-5">
+        <!-- مؤشرات عامة للعنقود -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+            <div class="text-xs text-slate-500 font-semibold">المديرات المُقيّمات</div>
+            <div class="text-xl font-extrabold text-navy mt-1" id="sCount">0 / 9</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+            <div class="text-xs text-slate-500 font-semibold">متوسط العنقود</div>
+            <div class="text-xl font-extrabold text-navy mt-1" id="sAvg">0.00</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+            <div class="text-xs text-slate-500 font-semibold">إجمالي الفجوات</div>
+            <div class="text-xl font-extrabold text-[#922B21] mt-1" id="sGap">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+            <div class="text-xs text-slate-500 font-semibold">إجمالي الفرص</div>
+            <div class="text-xl font-extrabold text-[#9A7D0A] mt-1" id="sOpp">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center col-span-2 sm:col-span-1">
+            <div class="text-xs text-slate-500 font-semibold">إجمالي التمكن</div>
+            <div class="text-xl font-extrabold text-[#1E8449] mt-1" id="sMas">0</div>
+          </div>
+        </div>
+
+        <!-- جدول تصنيف مديرات مدارس العنقود الـ 9 -->
+        <div>
+          <h3 class="text-sm font-extrabold text-navy mb-2">تصنيف مديرات مدارس العنقود (1 إلى 9)</h3>
+          <div class="table-scroll border border-slate-300 rounded-lg">
+            <table class="w-full border-collapse text-xs min-w-[980px]">
+              <thead class="bg-navy text-white">
+                <tr>
+                  <th class="p-2 border border-slate-600 text-center w-10">م</th>
+                  <th class="p-2 border border-slate-600 text-right">اسم المديرة</th>
+                  <th class="p-2 border border-slate-600 text-right">المدرسة</th>
+                  <th class="p-2 border border-slate-600 text-center">متوسط ف1</th>
+                  <th class="p-2 border border-slate-600 text-center">متوسط ف2</th>
+                  <th class="p-2 border border-slate-600 text-center">المتوسط العام</th>
+                  <th class="p-2 border border-slate-600 text-center">الفجوات</th>
+                  <th class="p-2 border border-slate-600 text-center">الفرص</th>
+                  <th class="p-2 border border-slate-600 text-center">التمكن</th>
+                  <th class="p-2 border border-slate-600 text-center">التصنيف</th>
+                  <th class="p-2 border border-slate-600 text-right">أبرز فجوة</th>
+                </tr>
+              </thead>
+              <tbody id="sumPrincipals" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- جدول تحليل مستوى العنقود في المعايير الـ 19 -->
+        <div>
+          <h3 class="text-sm font-extrabold text-teal mb-2">تحليل مستوى العنقود في المعايير الـ 19</h3>
+          <div class="table-scroll border border-slate-300 rounded-lg">
+            <table class="w-full border-collapse text-xs min-w-[900px]">
+              <thead class="bg-teal text-white">
+                <tr>
+                  <th class="p-2 border border-white/20 text-center w-10">م</th>
+                  <th class="p-2 border border-white/20 text-right">المعيار المستهدف قياسه</th>
+                  <th class="p-2 border border-white/20 text-center">متوسط العنقود</th>
+                  <th class="p-2 border border-white/20 text-center">فجوة</th>
+                  <th class="p-2 border border-white/20 text-center">فرصة</th>
+                  <th class="p-2 border border-white/20 text-center">تمكن</th>
+                  <th class="p-2 border border-white/20 text-center">حالة المعيار</th>
+                  <th class="p-2 border border-white/20 text-right">الإجراء الإشرافي المقترح</th>
+                </tr>
+              </thead>
+              <tbody id="sumCriteria" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة تأكيد مسح البيانات (بديلة لـ confirm) -->
+  <div id="resetModal" class="fixed inset-0 bg-slate-900/50 z-[100] hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-xl shadow-xl max-w-sm w-full p-5 text-center border border-slate-200">
+      <h3 class="text-base font-extrabold text-navy mb-2">تأكيد مسح جميع البيانات</h3>
+      <p class="text-sm text-slate-600 mb-5">هل أنتِ متأكدة من مسح كافة التقييمات والأسماء المُدخلة والبدء بنموذج فارغ؟</p>
+      <div class="flex gap-2 justify-center">
+        <button onclick="confirmReset()" class="bg-[#922B21] text-white px-4 py-2 rounded-lg text-sm font-bold cursor-pointer">نعم، مسح الكل</button>
+        <button onclick="closeResetModal()" class="bg-slate-200 text-slate-800 px-4 py-2 rounded-lg text-sm font-bold cursor-pointer">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار حفظ تلقائي خفيف -->
+  <div id="toast" class="fixed bottom-5 left-5 bg-navy text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-[90] no-print">
+    تم الحفظ تلقائياً
+  </div>
+
+  <script>
+    var CRITERIA = [
+      { id: 1, name: "أداء الواجبات الوظيفية",
+        l3: "يلتزم بمتطلبات الواجبات الوظيفية الأساسية ويحافظ على المواعيد ويؤدي المهام وفق ما هو متوقع.",
+        l4: "يلتزم التزاماً كاملاً بالأنظمة واللوائح، ويبادر بتحمل المسؤوليات ويعالج التحديات بشكل استباقي.",
+        l5: "قدوة في الالتزام والانضباط، ويبتكر ممارسات أو آليات عمل جديدة للولاء والانتماء وتُعتمد نموذجاً." },
+      { id: 2, name: "التفاعل مع المجتمع المهني",
+        l3: "يشارك بانتظام ويتعاون مع الزملاء عند الحاجة ويُظهر مهارات مقبولة في تبادل المعرفة.",
+        l4: "يشارك بفاعلية في مجتمعات التعلم المهنية، وينقل خبراته ويبادر بتنظيم أنشطة وورش مهنية.",
+        l5: "يقود مبادرات أو شبكات تعلم تُتبنى على نطاق أوسع، ويبتكر آليات لتبادل الخبرات ويمثل الإدارة بأثر." },
+      { id: 3, name: "التفاعل مع أولياء الأمور",
+        l3: "يحافظ على تواصل بانتظام مقبول ويقدم معلومات واضحة عن أداء المتعلمين عند الحاجة.",
+        l4: "يحافظ على تواصل مستمر ودوري، ويشرك أولياء الأمور بتحليلات وتوصيات عملية ومبادرات جماعية.",
+        l5: "يقود مبادرات ابتكارية للتواصل والشراكة المجتمعية تُعتمد نموذجاً، ويبتكر أدوات لرفع وعي الأسرة بأثر." },
+      { id: 4, name: "مرن وقادر على تنفيذ أعماله في ظل ظروف العمل المختلفة",
+        l3: "مرن وقادر على تنفيذ أعماله في ظل ظروف العمل المختلفة ويحافظ على انسيابية العمل اليومي.",
+        l4: "يعيد تنظيم الأعمال بسرعة عند الطوارئ، ويضع بدائل مبكرة، ويقود الفريق في المواقف المعقدة.",
+        l5: "يبتكر آليات أو بروتوكولات لإدارة الأزمات تُعتمد نموذجاً، ويحقق أثراً مستداماً واستقراراً رغم التحديات." },
+      { id: 5, name: "يدعم ويشارك في المبادرات النوعية",
+        l3: "يدعم ويشارك في تنفيذ المبادرات النوعية التي تسهم في تحسين التعلم والانضباط داخل المدرسة.",
+        l4: "يقوّم المبادرات ويقترح تحسينات عملية، ويوظف التقنية في متابعتها ونشرها وتبادل الممارسات.",
+        l5: "يبتكر مبادرات نوعية بمنهجية علمية تُعتمد نموذجاً على مستوى الإدارة، ويسهم في نشر التجارب بأثر." },
+      { id: 6, name: "يتخذ إجراءات تربوية تحقق الانضباط المدرسي",
+        l3: "يشارك في تطبيق قواعد السلوك والمواظبة ويتخذ الإجراءات التربوية اللازمة لتحقيق الانضباط.",
+        l4: "يوظف أساليب وقائية ويعالج المشكلات السلوكية بخطط بمشاركة الأسرة، ويستخدم بيانات الانضباط للمتابعة.",
+        l5: "يبتكر برامج سلوكية متكاملة تربط الانضباط بالتحصيل وتُعتمد كأفضل ممارسة، مع أثر مستدام في خفض المخالفات." },
+      { id: 7, name: "يدير الموارد في المدرسة بكفاءة",
+        l3: "يوزع المهام وفق خطة مسبقة ويستثمر الموارد البشرية والمادية داخل المدرسة بكفاءة.",
+        l4: "يطور آليات لترشيد استخدام الموارد، ويعالج الهدر فوراً، ويرفع كفاءة الاستفادة لتحسين بيئة التعلم.",
+        l5: "يبتكر آليات أو أدوات لرفع كفاءة إدارة الموارد تُعتمد نموذجاً، ويقود مبادرات مستدامة بأثر في خفض التكاليف." },
+      { id: 8, name: "يعد خطة التطوير المهني",
+        l3: "يساهم بفعالية في تحديد مجالات التطوير المهني المناسبة لاحتياجات منسوبي المدرسة.",
+        l4: "يجمع بيانات دقيقة للاحتياجات، ويترجمها لأهداف قابلة للقياس، ويضمن مواءمتها مع نواتج التعلم والانضباط.",
+        l5: "يبتكر أدوات أو آليات جديدة لمتابعة التطوير المهني وإطاراً متكاملاً يُعتمد نموذجاً، بأثر مستدام في الأداء." },
+      { id: 9, name: "يقدم التغذية الراجعة ويتابع تحقق مؤشرات الأداء الوظيفي",
+        l3: "يتابع تقدم الأداء مع استخدام أدوات المتابعة بشكل منتظم.",
+        l4: "يحول جلسات التغذية الراجعة إلى خطط تطوير فردية وجماعية، ويتابع أثرها ويربطها بالتحفيز والتقدير.",
+        l5: "يبتكر آليات أو أدوات لإدارة التغذية الراجعة تُعتمد نموذجاً، ويقود مبادرات لثقافة تشاركية بأثر مستدام." },
+      { id: 10, name: "يدعم تنفيذ برامج التطوير المهني",
+        l3: "يدعم تنفيذ برامج التطوير المهني لمنسوبي المدرسة ويقيمها.",
+        l4: "يحول نتائج التدريب إلى خطط تطوير فردية، وينظم جلسات تبادل خبرات وربط بالاحتياج الاستراتيجي.",
+        l5: "يبتكر آليات أو نماذج لتتبع أثر التدريب، ويقود مبادرات مجتمع تعلم تطبيقي مستمر بأثر في الاعتماد." },
+      { id: 11, name: "يقيم أداء منسوبي المدرسة",
+        l3: "يقيم الأداء الوظيفي لمنسوبي المدرسة مستنداً على مصادر التقويم والشواهد وجلسات النقاش.",
+        l4: "يوظف أدوات متنوعة لتقويم الأداء، ويشجع التقويم الذاتي، ويترجم النتائج لخطط تطوير عملية.",
+        l5: "يطور أو يبتكر آليات لاستثمار الأنظمة الرقمية في التقويم، ويقود مبادرات للتطوير المستمر بأثر شامل." },
+      { id: 12, name: "ينفذ إجراءات علمية لتحسين نتائج التعلم",
+        l3: "يشرف دائماً على تشخيص مستويات الطلاب بأساليب متنوعة.",
+        l4: "يستخدم أدوات متعددة للتشخيص، ويتدخل استباقياً ببرامج دعم للفئات المتأخرة أو المتفوقة ويتابع الأثر.",
+        l5: "يبتكر أدوات أو نماذج لتحليل وتتبع أداء الطلاب، ويقود مبادرات لتحويل نتائج الاختبارات لخطط طويلة المدى." },
+      { id: 13, name: "يسهم في تحسين مستوى أداء المدرسة",
+        l3: "يشارك في إعداد خطط مدرسية مكتملة وشاملة وفق منهجية علمية.",
+        l4: "يترجم تقارير التقويم والاختبارات الوطنية لخطط تطوير، ويعزز الانضباط، ويتابع الأثر دورياً على المؤشرات.",
+        l5: "يبتكر آليات داخلية لمتابعة تحسين الأداء، ويقود مبادرات نوعية تجعل المدرسة مثالاً بأثر في التقويم." },
+      { id: 14, name: "يعد الخطط المدرسية اللازمة",
+        l3: "يضع خططاً مدرسية مكتملة وشاملة وفق منهجية علمية.",
+        l4: "يضع خططاً متكاملة بأولويات قابلة للقياس وترابط تعليمي وسلوكي، وتكون قابلة للتنفيذ دون تعديلات جوهرية.",
+        l5: "يبتكر نماذج تخطيط جديدة، ويوائم الخطة مع أولويات الوزارة والاختبارات الوطنية، ويقود إعداد خطط مرجعية." },
+      { id: 15, name: "يتابع تنفيذ الخطط المدرسية بمختلف أنواعها",
+        l3: "يتابع تنفيذ برامج ومشاريع الخطط المدرسية كاملة ويقيمها.",
+        l4: "يضمن متابعة دقيقة ومنهجية لجميع المجالات، ويعالج التعثرات بخطط تصحيحية، ويتابع الأثر المباشر.",
+        l5: "يبتكر أو يستثمر أنظمة متابعة معتمدة، ويقود مبادرات تجعل المتابعة ممارسة تشاركية بأثر مستدام." },
+      { id: 16, name: "يهيئ الفرص والإمكانات الداعمة لمشاركة الطلاب في الأنشطة الصفية وغير الصفية",
+        l3: "يهيئ الفرص والإمكانات الداعمة لمشاركة الطلاب في الأنشطة الصفية وغير الصفية بانتظام.",
+        l4: "يضمن مشاركة جميع الطلاب، ويربط الأنشطة بمستهدفات سلوكية، ويعالج معوقات المشاركة.",
+        l5: "يبتكر آليات أو برامج نوعية تجعل المشاركة وسيلة لترسيخ القيم، ويوظف المنصات لتتبع الأثر بأثر مستدام." },
+      { id: 17, name: "يوظف المنصات الرقمية وتطبيقاتها المعتمدة في دعم عمليات التعليم والتعلم",
+        l3: "يستخدم المنصات الرقمية وتطبيقاتها المعتمدة في دعم عمليات التعليم والتعلم.",
+        l4: "يوظف تقارير المنصات في تحليل الفجوات الأكاديمية والسلوكية، ويربطها بخطط التحسين ويتابع جودة التفعيل.",
+        l5: "يبتكر آليات أو أدوات لمتابعة أثر المنصات، ويقود مبادرات نوعية في الاستخدام الفاعل بأثر مستدام." },
+      { id: 18, name: "يتابع تعزيز السلوك الإيجابي للطلاب",
+        l3: "يشارك في الإشراف على تنفيذ البرامج والأنشطة التي تعزز السلوك الإيجابي للطلاب.",
+        l4: "يتابع أثر برامج السلوك الإيجابي ويربطها بخطط تحسين التعلم، ويوظف أساليب وقائية تضمن شمولية البرامج.",
+        l5: "يبتكر آليات أو برامج نوعية تجعل السلوك الإيجابي ثقافة، ويقود مبادرات ربطه بالتعلم بأثر مؤسسي مستدام." },
+      { id: 19, name: "يهيئ بيئة مدرسية آمنة ومحفزة على التعلم",
+        l3: "يهيئ ويشارك في توفير بيئة مدرسية آمنة وجاذبة.",
+        l4: "يوظف استراتيجيات إدارية وتربوية لجعل البيئة محفزة، ويربطها بالتحصيل، ويتابع أثرها ويعالج المعوقات استباقياً.",
+        l5: "يبتكر برامج تربوية أو تنظيمية تجعل البيئة نموذجاً محفزاً، ويقود مبادرات لتعزيز الثقافة بأثر مؤسسي." }
+    ];
+
+    var STORAGE_KEY = "riyadh_s7_cluster_eval_v3";
+    var NUM_P = 9;
+    var activeIdx = 0;
+
+    function createEmptyState() {
+      var arr = [];
+      for (var i = 0; i < NUM_P; i++) {
+        var sc = [];
+        for (var j = 0; j < CRITERIA.length; j++) {
+          sc.push({ p1: "", p2: "", f: "" });
+        }
+        arr.push({ name: "", school: "", scores: sc, notes: {} });
+      }
+      return {
+        meta: { execName: "", clusterName: "النطاق السابع", academicYear: "" },
+        principals: arr
+      };
+    }
+
+    var state = (function () {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var obj = JSON.parse(raw);
+          if (obj && obj.principals && obj.principals.length === NUM_P) {
+            return obj;
+          }
+        }
+      } catch (e) {}
+      return createEmptyState();
+    })();
+
+    function saveState(showMsg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (showMsg) {
+          var t = document.getElementById("toast");
+          t.classList.remove("opacity-0");
+          setTimeout(function () { t.classList.add("opacity-0"); }, 1400);
+        }
+      } catch (e) {}
+    }
+
+    function getLatest(sc) {
+      if (sc.f !== "" && sc.f != null) return Number(sc.f);
+      if (sc.p2 !== "" && sc.p2 != null) return Number(sc.p2);
+      if (sc.p1 !== "" && sc.p1 != null) return Number(sc.p1);
+      return null;
+    }
+
+    function getScoreClass(v) {
+      if (v === "" || v == null) return "";
+      var n = Number(v);
+      return n <= 2 ? "s-low" : (n <= 4 ? "s-mid" : "s-high");
+    }
+
+    function classifyPrincipal(avg, gaps) {
+      if (avg === null) return "لم يُقيّم";
+      if (avg >= 4.5 && gaps === 0) return "فئة التميز والتمكين";
+      if (avg >= 3.5 && gaps <= 1) return "فئة التطوير المستمر";
+      return "فئة المساندة والتدخل المكثف";
+    }
+
+    function calcStats(p) {
+      var sp1 = 0, cp1 = 0, sp2 = 0, cp2 = 0, sl = 0, cl = 0, g = 0, o = 0, m = 0, list = [];
+      for (var i = 0; i < CRITERIA.length; i++) {
+        var sc = p.scores[i];
+        if (sc.p1 !== "") { sp1 += Number(sc.p1); cp1++; }
+        if (sc.p2 !== "") { sp2 += Number(sc.p2); cp2++; }
+        var l = getLatest(sc);
+        if (l !== null) {
+          sl += l; cl++;
+          if (l <= 2) g++;
+          else if (l <= 4) o++;
+          else m++;
+          if (l <= 4) list.push({ idx: i, c: CRITERIA[i], score: l, sc: sc });
+        }
+      }
+      list.sort(function (a, b) { return a.score - b.score || a.idx - b.idx; });
+      return {
+        avg1: cp1 ? sp1 / cp1 : null,
+        avg2: cp2 ? sp2 / cp2 : null,
+        avg: cl ? sl / cl : null,
+        gaps: g, opps: o, mas: m, list: list
+      };
+    }
+
+    function saveMeta() {
+      state.meta.execName = document.getElementById("execName").value;
+      state.meta.clusterName = document.getElementById("clusterName").value;
+      state.meta.academicYear = document.getElementById("academicYear").value;
+      saveState(true);
+      renderSummary();
+    }
+
+    function savePrincipalMeta() {
+      state.principals[activeIdx].name = document.getElementById("pName").value;
+      state.principals[activeIdx].school = document.getElementById("pSchool").value;
+      saveState(false);
+      renderTabs();
+      renderSummary();
+    }
+
+    function pickPrincipal(idx) {
+      activeIdx = idx;
+      renderAll();
+    }
+
+    function setScore(cIdx, field, val) {
+      state.principals[activeIdx].scores[cIdx][field] = val;
+      saveState(true);
+      renderActiveValues();
+      renderTabs();
+      renderSummary();
+    }
+
+    function setNote(cId, field, val) {
+      if (!state.principals[activeIdx].notes[cId]) {
+        state.principals[activeIdx].notes[cId] = { d: "", n: "", e: "" };
+      }
+      state.principals[activeIdx].notes[cId][field] = val;
+      saveState(false);
+    }
+
+    function renderTabs() {
+      var bar = document.getElementById("tabsBar");
+      var h = "";
+      for (var i = 0; i < NUM_P; i++) {
+        var p = state.principals[i];
+        var st = calcStats(p);
+        var nm = p.name && p.name.trim() ? p.name.trim() : ("مديرة " + (i + 1));
+        var badge = st.avg !== null ? " (" + st.avg.toFixed(2) + ")" : "";
+        h += '<button type="button" class="tab-btn' + (i === activeIdx ? " active" : "") + '" onclick="pickPrincipal(' + i + ')">' + nm + badge + '</button>';
+      }
+      bar.innerHTML = h;
+    }
+
+    function renderActiveValues() {
+      var p = state.principals[activeIdx];
+      document.getElementById("pName").value = p.name || "";
+      document.getElementById("pSchool").value = p.school || "";
+
+      var st = calcStats(p);
+      var cls = classifyPrincipal(st.avg, st.gaps);
+      document.getElementById("kAvg").textContent = st.avg !== null ? st.avg.toFixed(2) : "0.00";
+      document.getElementById("kGap").textContent = st.gaps;
+      document.getElementById("kOpp").textContent = st.opps;
+      document.getElementById("kMas").textContent = st.mas;
+      document.getElementById("kCls").textContent = cls;
+
+      var hb = document.getElementById("hdrBadge");
+      hb.textContent = st.avg !== null ? cls + " (" + st.avg.toFixed(2) + ")" : "لم تُقيّم";
+      hb.className = "pill " + (st.avg === null ? "p-none" : (st.avg >= 4.5 && st.gaps === 0 ? "p-mas" : (st.avg >= 3.5 && st.gaps <= 1 ? "p-opp" : "p-gap")));
+
+      // تحديث قيم وألوان الجدول الأول المكتوب مسبقاً في HTML
+      for (var i = 0; i < CRITERIA.length; i++) {
+        var sc = p.scores[i];
+        ["p1", "p2", "f"].forEach(function (f) {
+          var sel = document.getElementById("s-" + i + "-" + f);
+          if (sel) {
+            sel.value = sc[f] !== undefined ? sc[f] : "";
+            sel.className = "score-select " + getScoreClass(sc[f]);
+          }
+        });
+        var l = getLatest(sc);
+        var diff = (sc.p1 !== "" && l !== null && (sc.p2 !== "" || sc.f !== "")) ? (l - Number(sc.p1)) : null;
+        var lEl = document.getElementById("l-" + i);
+        var dEl = document.getElementById("d-" + i);
+        var stEl = document.getElementById("st-" + i);
+        if (lEl) lEl.textContent = l !== null ? l : "—";
+        if (dEl) dEl.textContent = diff !== null ? (diff > 0 ? "+" + diff : diff) : "—";
+        if (stEl) {
+          if (l === null) stEl.innerHTML = '<span class="pill p-none">لم يُقيّم</span>';
+          else if (l <= 2) stEl.innerHTML = '<span class="pill p-gap">فجوة</span>';
+          else if (l <= 4) stEl.innerHTML = '<span class="pill p-opp">فرصة تحسين</span>';
+          else stEl.innerHTML = '<span class="pill p-mas">تمكن</span>';
+        }
+      }
+
+      // الجدول الثاني: الخطة التطويرية التدريجية التلقائية (المدة: أسبوعان)
+      var pb = document.getElementById("planBody");
+      if (st.list.length === 0) {
+        pb.innerHTML = '<tr><td colspan="12" class="p-4 text-center text-slate-500">تظهر المعايير الحاصلة على درجة (1 إلى 4) تلقائياً فور رصد التقييمات في الجدول الأول.</td></tr>';
+      } else {
+        var rowsHtml = "";
+        for (var j = 0; j < st.list.length; j++) {
+          var it = st.list[j];
+          var nt = p.notes[it.c.id] || { d: "", n: "", e: "" };
+          var t3 = it.score <= 2 ? it.c.l3 : "";
+          var t4 = it.score <= 3 ? it.c.l4 : "";
+          var t5 = it.score <= 4 ? it.c.l5 : "";
+          var isClosed = (it.sc.f !== "" && it.sc.f != null);
+
+          rowsHtml += '<tr class="hover:bg-slate-50">'
+            + '<td class="p-2 border border-slate-200 text-center font-bold">' + (j + 1) + '</td>'
+            + '<td class="p-2 border border-slate-200 font-bold text-navy">' + it.c.name + '</td>'
+            + '<td class="p-2 border border-slate-200 text-center font-extrabold">' + it.score + '</td>'
+            + '<td class="p-2 border border-slate-200 text-center">' + (it.score <= 2 ? '<span class="pill p-gap">فجوة</span>' : '<span class="pill p-opp">فرصة تحسين</span>') + '</td>'
+            + '<td class="p-2 border border-slate-200 leading-relaxed ' + (t3 ? '' : 'text-center text-slate-300') + '">' + (t3 || '—') + '</td>'
+            + '<td class="p-2 border border-slate-200 leading-relaxed ' + (t4 ? '' : 'text-center text-slate-300') + '">' + (t4 || '—') + '</td>'
+            + '<td class="p-2 border border-slate-200 leading-relaxed ' + (t5 ? '' : 'text-center text-slate-300') + '">' + (t5 || '—') + '</td>'
+            + '<td class="p-2 border border-slate-200 text-center font-bold whitespace-nowrap">أسبوعان</td>'
+            + '<td class="p-2 border border-slate-200"><input type="date" class="w-full min-w-[120px] px-2 py-1 border border-slate-300 rounded text-xs" value="' + (nt.d || '') + '" onchange="setNote(' + it.c.id + ',\'d\',this.value)" /></td>'
+            + '<td class="p-2 border border-slate-200"><input type="text" placeholder="الاحتياجات..." class="w-full min-w-[110px] px-2 py-1 border border-slate-300 rounded text-xs" value="' + (nt.n || '') + '" oninput="setNote(' + it.c.id + ',\'n\',this.value)" /></td>'
+            + '<td class="p-2 border border-slate-200"><input type="text" placeholder="شاهد الإنجاز..." class="w-full min-w-[110px] px-2 py-1 border border-slate-300 rounded text-xs" value="' + (nt.e || '') + '" oninput="setNote(' + it.c.id + ',\'e\',this.value)" /></td>'
+            + '<td class="p-2 border border-slate-200 text-center">' + (isClosed ? '<span class="pill p-mas">تم الإغلاق</span>' : '<span class="pill p-opp">قيد التنفيذ</span>') + '</td>'
+            + '</tr>';
+        }
+        pb.innerHTML = rowsHtml;
+      }
+    }
+
+    function renderSummary() {
+      var metaParts = [state.meta.clusterName, state.meta.execName, state.meta.academicYear].filter(Boolean);
+      document.getElementById("sumMeta").textContent = metaParts.join(" | ") || "النطاق السابع";
+
+      var cnt = 0, sAvg = 0, tG = 0, tO = 0, tM = 0, sp = "";
+      for (var i = 0; i < NUM_P; i++) {
+        var pr = state.principals[i];
+        var st = calcStats(pr);
+        var cls = classifyPrincipal(st.avg, st.gaps);
+        if (st.avg !== null) {
+          cnt++; sAvg += st.avg; tG += st.gaps; tO += st.opps; tM += st.mas;
+        }
+        var topGap = st.avg === null ? "—" : (st.list.length ? st.list[0].c.name : "لا توجد فجوات");
+        var bCls = st.avg === null ? "p-none" : (st.avg >= 4.5 && st.gaps === 0 ? "p-mas" : (st.avg >= 3.5 && st.gaps <= 1 ? "p-opp" : "p-gap"));
+        sp += '<tr class="' + (i % 2 === 1 ? 'bg-slate-50/60' : '') + '">'
+          + '<td class="p-2 border border-slate-200 text-center font-bold">' + (i + 1) + '</td>'
+          + '<td class="p-2 border border-slate-200 font-bold text-navy">' + (pr.name && pr.name.trim() ? pr.name.trim() : ("مديرة " + (i + 1))) + '</td>'
+          + '<td class="p-2 border border-slate-200">' + (pr.school && pr.school.trim() ? pr.school.trim() : "—") + '</td>'
+          + '<td class="p-2 border border-slate-200 text-center">' + (st.avg1 !== null ? st.avg1.toFixed(2) : "—") + '</td>'
+          + '<td class="p-2 border border-slate-200 text-center">' + (st.avg2 !== null ? st.avg2.toFixed(2) : "—") + '</td>'
+          + '<td class="p-2 border border-slate-200 text-center font-extrabold">' + (st.avg !== null ? st.avg.toFixed(2) : "—") + '</td>'
+          + '<td class="p-2 border border-slate-200 text-center">' + (st.avg !== null ? st.gaps : "—") + '</td>'
+          + '<td class="p-2 border border-slate-200 text-center">' + (st.avg !== null ? st.opps : "—") + '</td>'
+          + '<td class="p-2 border border-slate-200 text-center">' + (st.avg !== null ? st.mas : "—") + '</td>'
+          + '<td class="p-2 border border-slate-200 text-center"><span class="pill ' + bCls + '">' + cls + '</span></td>'
+          + '<td class="p-2 border border-slate-200">' + topGap + '</td>'
+          + '</tr>';
+      }
+      document.getElementById("sumPrincipals").innerHTML = sp;
+      document.getElementById("sCount").textContent = cnt + " / " + NUM_P;
+      document.getElementById("sAvg").textContent = cnt ? (sAvg / cnt).toFixed(2) : "0.00";
+      document.getElementById("sGap").textContent = tG;
+      document.getElementById("sOpp").textContent = tO;
+      document.getElementById("sMas").textContent = tM;
+
+      var scRows = "";
+      for (var j = 0; j < CRITERIA.length; j++) {
+        var c = CRITERIA[j], sum = 0, cc = 0, g = 0, o = 0, m = 0;
+        for (var k = 0; k < NUM_P; k++) {
+          var l = getLatest(state.principals[k].scores[j]);
+          if (l !== null) {
+            sum += l; cc++;
+            if (l <= 2) g++;
+            else if (l <= 4) o++;
+            else m++;
+          }
+        }
+        var avg = cc ? sum / cc : null;
+        var stP = '<span class="pill p-none">لم يُقيّم</span>', act = "—";
+        if (avg !== null) {
+          if (avg <= 2.5 || g >= 2) { stP = '<span class="pill p-gap">فجوة عنقود</span>'; act = "ورشة تطبيقية / تبادل خبرات عاجل"; }
+          else if (avg < 4.5) { stP = '<span class="pill p-opp">فرصة تحسين</span>'; act = "متابعة إشرافية وتجويد شواهد"; }
+          else { stP = '<span class="pill p-mas">تمكن وتميّز</span>'; act = "تعميم الممارسات المتميزة"; }
+        }
+        scRows += '<tr class="' + (j % 2 === 1 ? 'bg-slate-50/60' : '') + '">'
+          + '<td class="p-2 border border-slate-200 text-center font-bold">' + c.id + '</td>'
+          + '<td class="p-2 border border-slate-200 font-bold text-navy">' + c.name + '</td>'
+          + '<td class="p-2 border border-slate-200 text-center font-extrabold">' + (avg !== null ? avg.toFixed(2) : "—") + '</td>'
+          + '<td class="p-2 border border-slate-200 text-center">' + (cc ? g : "—") + '</td>'
+          + '<td class="p-2 border border-slate-200 text-center">' + (cc ? o : "—") + '</td>'
+          + '<td class="p-2 border border-slate-200 text-center">' + (cc ? m : "—") + '</td>'
+          + '<td class="p-2 border border-slate-200 text-center">' + stP + '</td>'
+          + '<td class="p-2 border border-slate-200">' + act + '</td>'
+          + '</tr>';
+      }
+      document.getElementById("sumCriteria").innerHTML = scRows;
+    }
+
+    function exportCSV() {
+      var rows = ["م,اسم مديرة المدرسة,اسم المدرسة,متوسط ف1,متوسط ف2,المتوسط العام,الفجوات,الفرص,التمكن,التصنيف,أبرز فجوة"];
+      for (var i = 0; i < NUM_P; i++) {
+        var pr = state.principals[i];
+        var st = calcStats(pr);
+        var cls = classifyPrincipal(st.avg, st.gaps);
+        var tg = st.avg === null ? "-" : (st.list.length ? st.list[0].c.name : "لا توجد فجوات");
+        rows.push([
+          i + 1,
+          '"' + (pr.name || ("مديرة " + (i + 1))).replace(/"/g, '""') + '"',
+          '"' + (pr.school || "-").replace(/"/g, '""') + '"',
+          st.avg1 !== null ? st.avg1.toFixed(2) : "",
+          st.avg2 !== null ? st.avg2.toFixed(2) : "",
+          st.avg !== null ? st.avg.toFixed(2) : "",
+          st.avg !== null ? st.gaps : "",
+          st.avg !== null ? st.opps : "",
+          st.avg !== null ? st.mas : "",
+          '"' + cls + '"',
+          '"' + tg.replace(/"/g, '""') + '"'
+        ].join(","));
+      }
+      var blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ملخص_تقييم_مديرات_العنقود.csv";
+      a.click();
+    }
+
+    function openResetModal() {
+      var m = document.getElementById("resetModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeResetModal() {
+      var m = document.getElementById("resetModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function confirmReset() {
+      state = createEmptyState();
+      saveState(false);
+      closeResetModal();
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById("execName").value = state.meta.execName || "";
+      document.getElementById("clusterName").value = state.meta.clusterName || "النطاق السابع";
+      document.getElementById("academicYear").value = state.meta.academicYear || "";
+      renderTabs();
+      renderActiveValues();
+      renderSummary();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
